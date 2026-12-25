@@ -1,0 +1,47 @@
+# What the agents look for. Change a value and the next run of /find-products uses it.
+# "Video" is the reference video, https://www.youtube.com/watch?v=0_njb7Cbauo, with the time of the rule.
+
+# Whether Daraz and BBazar may be read is not a rule but your own decision. /find-products asks you once and
+# keeps the answers in config/robots.toml, which stays on your computer.
+
+[search]
+countries = ["bd", "pk", "lk", "np"]       # Daraz Bangladesh, Pakistan, Sri Lanka, Nepal
+min_price = 250                            # taka. Cheaper items cannot carry delivery and advertising cost
+max_price = 3000                           # taka
+new_arrivals = true                        # also read one "New Arrival" list for each category in Bangladesh
+min_sales = 10                             # units sold in the last month
+keep_per_category = 5                      # products each trend scout may keep
+
+[your_price]
+low = 2.5                                  # x cost. Video 9:50
+high = 3.0                                 # x cost. Video 9:50
+band_inr = [499, 1499]                     # Video 30:40. Converted to taka at the day's rate
+
+[vendor]
+weight_price = 0.5                         # the two weights add up to 1
+weight_reliability = 0.5
+min_reliability = 30                       # vendors scoring less are never chosen
+
+# One trend scout works on each category. "daraz" holds Daraz category addresses:
+# list the ones inside a category with, for example, uv run dropship categories kitchen-dining
+# "amazon" is optional. Open the link, save the page as "Webpage, Complete" in amazon-pages/ under the
+# category's name (amazon-pages/kitchen.html), and the scout sees its products and photos too.
+
+[categories.home-garden]
+daraz = ["storage-organisation", "lighting", "laundry-cleaning", "bath", "clocks", "lawn-garden"]
+amazon = "https://www.amazon.in/s?i=lawngarden&rh=n%3A2454175031&s=exact-aware-popularity-rank"
+
+[categories.kitchen]
+daraz = ["kitchen-dining", "small-kitchen-appliances"]
+amazon = "https://www.amazon.in/s?i=kitchen&rh=n%3A976442031&s=exact-aware-popularity-rank"
+
+[categories.gadgets-car]
+daraz = ["wearable-technology", "camera-accessories", "mobile-power-banks", "automotive"]
+
+[categories.fitness-beauty]
+daraz = ["exercise-fitness", "sports-travel", "personal-care", "hair-styling-appliances"]
+amazon = "https://www.amazon.in/s?i=sporting&rh=n%3A1984443031&s=exact-aware-popularity-rank"
+
+[categories.kids-pets]
+daraz = ["mother-baby", "toys-games", "pet-supplies-shop"]
+amazon = "https://www.amazon.in/s?i=toys&rh=n%3A1350380031&s=exact-aware-popularity-rank"

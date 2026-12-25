@@ -1,0 +1,26 @@
+[project]
+name = "dropship"
+version = "0.1.0"
+description = "Product research for a Bangladesh dropshipping business: trending products, vendor prices, price factor."
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "httpx>=0.27",
+  "openpyxl>=3.1",
+  "pillow>=10",
+  "xlsxwriter>=3.2",
+]
+
+[project.scripts]
+dropship = "dropship.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-rs"  # says why a test was skipped
