@@ -38,6 +38,7 @@ The lesson decides, not the subject.
 
 ```
 social-posts/
+  HOW-TO-USE.md    how to use the harness, step by step
   inbox.md         paste learnings here in bulk (kept out of git)
   notes.md         the same learnings, one block each (kept out of git)
   voice.md         how you write
